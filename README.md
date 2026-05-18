@@ -25,6 +25,8 @@ Celem programu jest wyznaczenie optymalnej liczby produkowanych par butów tak, 
 - Python 3
 - PuLP
 - CBC Solver
+- NumPy
+- SciPy
 
 ---
 
@@ -47,20 +49,32 @@ Solver CBC wykorzystuje metody:
 - Branch and Bound,
 - Branch and Cut.
 
+Dodatkowo przygotowano drugą wersję rozwiązania
+przy użyciu biblioteki `scipy.optimize.linprog`,
+w której model został zapisany w postaci macierzowej.
+
 ---
 
 # Instalacja
 
 ```bash
-pip install pulp
+pip install pulp scipy numpy
 ```
 
 ---
 
 # Uruchomienie programu
 
+Wersja PuLP:
+
 ```bash
 python main.py
+```
+
+Wersja SciPy:
+
+```bash
+python scipy_version.py
 ```
 
 ---
@@ -106,6 +120,8 @@ Maksymalny zysk:
 202500 PLN
 ```
 
+Obie implementacje zwracają identyczny wynik.
+
 ---
 
 # Wnioski
@@ -126,8 +142,9 @@ Solver automatycznie dobrał rozwiązanie maksymalizujące zysk przy zachowaniu 
 MiniProjekt_1/
 │
 ├── main.py
+├── scipy_version.py
 ├── README.md
-└── .venv/
+└── .gitignore
 ```
 
 ---
@@ -136,3 +153,4 @@ MiniProjekt_1/
 
 - https://coin-or.github.io/pulp/
 - https://github.com/coin-or/Cbc
+- https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linprog.html

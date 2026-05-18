@@ -106,3 +106,33 @@ print("Alpinist:", alpinist.value())
 
 # Wyświetlenie maksymalnego zysku
 print("Maksymalny zysk:", pulp.value(model.objective), "PLN")
+
+print("\nZużycie materiałów:")
+
+uszczelnianie = (
+    2 * walker_m.value() +
+    2 * walker_k.value() +
+    3 * hiker_m.value() +
+    3 * hiker_k.value() +
+    6 * alpinist.value()
+)
+
+ocieplanie = (
+    0.5 * walker_m.value() +
+    0.5 * walker_k.value() +
+    1 * hiker_m.value() +
+    1.5 * hiker_k.value() +
+    3 * alpinist.value()
+)
+
+podeszwa = (
+    3 * walker_m.value() +
+    3.5 * walker_k.value() +
+    4 * hiker_m.value() +
+    4 * hiker_k.value() +
+    5 * alpinist.value()
+)
+
+print("Uszczelnianie:", uszczelnianie, "/ 2500")
+print("Ocieplanie:", ocieplanie, "/ 800")
+print("Podeszwa:", podeszwa, "/ 5000")
